@@ -17,13 +17,17 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          ref: refs/heads/${{ github.ref_name }}
-      - name: Verify tested revision
+      - name: Fetch and verify SHA-256 repository
         shell: pwsh
         run: |
+          git init --object-format=sha256 .
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_INIT_FAILED' }
+          git remote add origin "https://github.com/$env:GITHUB_REPOSITORY.git"
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_REMOTE_FAILED' }
+          git fetch --no-tags --depth=1 origin "refs/heads/$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_FETCH_FAILED' }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_CHECKOUT_FAILED' }
           $actual = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0 -or $actual -ne $env:GITHUB_SHA) { throw 'CHECKOUT_REVISION_MISMATCH' }
       - uses: actions/setup-python@v5
