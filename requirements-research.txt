@@ -1,0 +1,3 @@
+# Candidate dependencies; validate and lock before production.
+crawl4ai>=0.7,<1
+pydantic-ai>=1,<2
