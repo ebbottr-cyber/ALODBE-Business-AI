@@ -1,0 +1,5 @@
+# 8 GiB architecture — supersedes earlier service proposals
+
+Core: FastAPI, SQLite, psutil; planned APScheduler, SQLAlchemy, Tenacity. Shared Qwen3 4B via dedicated local Ollama instance; one inference at a time. Pydantic AI for five roles. Commerce: HTTPX, Scrapy, RapidFuzz, Trafilatura; Playwright on demand. Finance: Beancount, Polars, DuckDB on demand. Social: feedparser, Pillow; MoviePy on demand. ML deferred: LightGBM, River, scikit-learn. UI: shadcn, Recharts, Vite PWA. PriceBuddy, Actual Budget, Postiz and Agency Agents are references only pending license review. ERPNext, Activepieces, Browser Use, Redis, PostgreSQL and mandatory Docker excluded. Crawl4AI optional, disabled by default. No external actions without approval. No connection to existing projects.
+
+Target normal 5 GiB, transient 1.75 GiB, reserve 1.25 GiB; estimates only. At 85% defer new work; hard Windows Job Object limit and whole-host pressure checks required before deployment. 10 GiB requires explicit approval. Pin and audit dependencies before production.
