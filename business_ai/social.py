@@ -23,7 +23,7 @@ def parse_snapshot(raw: bytes) -> list[TrendItem]:
         title = str(entry.get('title', '')).strip()[:500]
         link = str(entry.get('link', '')).strip()
         p = urlsplit(link)
-        if not title or p.scheme != 'https' or not p.hostname or p.username or p.password:
+        if not title or len(link)>2048 or p.scheme != 'https' or not p.hostname or p.username or p.password:
             continue
         key = sha256(link.encode()).hexdigest()
         items[key] = TrendItem(title, link, key)
@@ -33,3 +33,4 @@ def draft(text: str, platform: str):
     if platform not in {'INSTAGRAM', 'TIKTOK', 'X', 'FACEBOOK', 'YOUTUBE'} or not text.strip() or len(text) > 10000:
         raise ValueError('invalid draft')
     return {'platform': platform, 'text': text, 'status': 'DRAFT', 'published': False}
+
