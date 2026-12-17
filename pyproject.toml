@@ -1,8 +1,8 @@
 [project]
 name = "alodbe-business-ai"
-version = "1.0.1"
+version = "1.0.11"
 requires-python = ">=3.12"
-dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "psutil>=6,<8"]
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "psutil>=6,<8", "httpx>=0.27,<1", "feedparser>=6,<7"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10", "httpx>=0.27,<1"]
@@ -13,3 +13,4 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["business_ai*"]
+
