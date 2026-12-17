@@ -1,5 +1,6 @@
 from decimal import Decimal
 import psutil
+from .windows_job import verified_job
 
 RAM_LIMIT = 8 * 1024**3
 MODEL_RESERVATION = 4 * 1024**3
@@ -40,13 +41,14 @@ def memory_status(model_pid=None):
     except (psutil.Error, OSError):
         used = None
         model_verified = False
+    cap_verified = verified_job(model_pid)
     return {'process_tree_rss': used, 'available_bytes': available,
             'model_tree_rss': model_bytes, 'model_listener_verified': model_verified,
             'limit_bytes': RAM_LIMIT,
             'can_start_small_task': used is not None and can_start(used, 128*1024**2, available),
-            'can_start_model_task': model_verified and used is not None
+            'can_start_model_task': cap_verified and model_verified and used is not None
                  and can_start(used, MODEL_RESERVATION, available),
-            'hard_limit_enforced': False}
+            'hard_limit_enforced': cap_verified, 'limit_kind': 'WINDOWS_JOB_COMMIT' if cap_verified else 'ADMISSION_ONLY'}
 
 
 def contribution(revenue: Decimal, costs: list[Decimal]) -> Decimal:
