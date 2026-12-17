@@ -1,0 +1,2 @@
+# V1.0.009 local dashboard prototype
+Run only on loopback: python -m uvicorn business_ai.panel:app --host 127.0.0.1 --port 9130. Port is provisional; check availability first. Single-port HTML dashboard with real health and process-tree memory endpoints. Agent and department cards explicitly show disconnected state. No authentication, PWA service worker, installability, live task API or React integration yet. Do not expose remotely until authentication and transport security are implemented. Tests not yet run.
