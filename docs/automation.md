@@ -1,0 +1,2 @@
+# V1.0.008 automation prototype
+SQLite WAL queue, atomic claims, lease expiry to REVIEW, one polling worker, preliminary memory admission. Future-due jobs supported; recurring APScheduler integration, authenticated API, global singleton, dedicated Ollama resource accounting, Windows Job Object, operator review UI and runtime tests pending. No automatic external actions or automatic retry of uncertain jobs. No production activation.
