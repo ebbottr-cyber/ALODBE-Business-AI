@@ -1,0 +1,3 @@
+# V1.0.010 Windows preview
+
+Install from a dedicated checkout with scripts/install.ps1. This installs core and test dependencies only, not optional research/social/model packages. The feed integration test is excluded explicitly. Start-preview.ps1 binds loopback port 9130 only and refuses an occupied port. No service registration, firewall changes, scheduled tasks or changes to other projects. No remote access until authentication and HTTPS are implemented. Dedicated Ollama, Windows Job Object enforcement, recurring jobs and full tests remain deployment blockers. Scripts are not yet executed on Windows. Dependency versions are not locked; production deployment is not approved.
