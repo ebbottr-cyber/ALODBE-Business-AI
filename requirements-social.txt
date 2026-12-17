@@ -1,0 +1,2 @@
+# Candidate dependency; lock and audit before deployment.
+feedparser>=6,<7
